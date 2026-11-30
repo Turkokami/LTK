@@ -127,7 +127,7 @@ export default async function PestGroupPage({ params }: { params: Promise<{ grou
                 From the field
               </h2>
               <p className="text-sm text-ink3">
-                {photos.length} photos posted by members. Tip: {PHOTO_ID_TIP}
+                {photos.length} {photos.length === 1 ? 'photo' : 'photos'} posted by members. Tip: {PHOTO_ID_TIP}
               </p>
             </div>
             <DiscordButton variant="ghost">Post yours for ID</DiscordButton>

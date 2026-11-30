@@ -433,7 +433,7 @@ export interface Resource extends Credit {
 export const RESOURCES: Resource[] = [
   { name: 'The BCE Podcast', what: 'Board Certified Entomologists Adam Holt and Chelle Hartzer. Episode 10 features Andrew Sutherland (UC IPM).', who: 'LTK member', when: 'Jan 2026' },
   { name: 'NPMA PRO Certified', what: 'A good step before moving into management.', who: 'LTK member', when: 'May 2025' },
-  { name: 'PestPosse TV — Food Manufacturing course', what: '5 lessons, $30, with a certificate. An LTK collaboration. PestPosse also has a sales masterclass workbook.', who: 'LTK member', when: 'Jan 2026' },
+  { name: 'PestPosse TV: Food Manufacturing course', what: '5 lessons, $30, with a certificate. An LTK collaboration. PestPosse also has a sales masterclass workbook.', who: 'LTK member', when: 'Jan 2026' },
   { name: 'Pest Daily sales training', what: 'Good, and pricey.', who: '#training-grounds', when: '2025–26' },
   { name: 'German roach video walkthroughs', what: 'Video walkthroughs shared in #training-grounds.', who: 'LTK member', when: '2025–26' },
   { name: 'NCSU pest tools', what: 'Field optics including the SPERT scope; profits fund NCSU extension.', who: 'LTK member', when: '2025–26', link: 'https://go.ncsu.edu/pesttools' },
