@@ -12,7 +12,7 @@ import { EVENTS, statusLabel } from "@/lib/content/events-feed";
 import { getSponsor } from "@/lib/content/sponsors";
 import { site } from "@/lib/site.config";
 
-/** /arena/tournaments/<id>/ — one LTK event: poster, sponsors, updates (newest first), stream. */
+/** /arena/tournaments/<id>/: one LTK event: poster, sponsors, updates (newest first), stream. */
 
 export const dynamicParams = false;
 
@@ -36,9 +36,14 @@ export async function generateMetadata({
   const hasResults = (e.updates?.length ?? 0) > 0;
   return pageMeta({
     title: fitTitle(
-      hasResults
-        ? [`${e.name}: results, poster and sponsors`, `${e.name}: results and sponsors`, e.name]
-        : [`${e.name}: poster and sponsors`, `${e.name}: sponsors`, e.name],
+      // Only name sponsors in the title when the event has some.
+      e.sponsors.length
+        ? hasResults
+          ? [`${e.name}: results, poster and sponsors`, `${e.name}: results and sponsors`, e.name]
+          : [`${e.name}: poster and sponsors`, `${e.name}: sponsors`, e.name]
+        : hasResults
+          ? [`${e.name}: results and poster`, `${e.name}: results`, e.name]
+          : [`${e.name}: poster and details`, e.name],
     ),
     description:
       e.seoDescription ??
@@ -73,20 +78,27 @@ export default async function TournamentPage({
   const graph = buildGraph({
     path,
     crumbs,
-    primary: e.startDate
-      ? eventEntities({
-          path,
-          events: [
-            {
-              slug: e.id,
-              name: e.name,
-              description: e.summary,
-              startDate: e.startDate,
-              online: true,
-            },
-          ],
-        })
-      : undefined,
+    // No Event markup for events LTK didn't organise (PestWorld is NPMA's), and in-person events
+    // get their venue rather than a VirtualLocation, so the markup matches what the page says.
+    primary:
+      e.startDate && !e.externalHost
+        ? eventEntities({
+            path,
+            events: [
+              {
+                slug: e.id,
+                name: e.name,
+                description: e.summary,
+                startDate: e.startDate,
+                endDate: e.endDate,
+                online: !e.venue,
+                locationName: e.venue?.name,
+                locationLocality: e.venue?.locality,
+                locationRegion: e.venue?.region,
+              },
+            ],
+          })
+        : undefined,
   });
 
   return (
@@ -200,7 +212,7 @@ export default async function TournamentPage({
             ))}
             {e.sources?.length ? (
               <p className="text-sm text-ink3">
-                Game details from{" "}
+                Sources:{" "}
                 {e.sources.map((src, i) => (
                   <span key={src.href}>
                     {i ? (i === e.sources!.length - 1 ? " and " : ", ") : null}

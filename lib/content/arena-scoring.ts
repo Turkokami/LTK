@@ -55,3 +55,33 @@ export const ARENA_GAME_RULES: ArenaGameRules[] = [
     points: '100 a right answer, plus 10 for each second left and 20 for every answer already in your streak.',
   },
 ];
+
+/**
+ * Streak scoring used by the ACE Speed Round and the Photo ID Sprint: each right answer pays
+ * 100 plus 10 for every answer already in the streak (components/arena/SpeedRound.tsx and
+ * PhotoSprint.tsx, `100 + 10 * streak`). A miss resets the streak. Kept as named values so the
+ * game pages can work examples out from the rule instead of typing numbers by hand.
+ */
+export const STREAK_SCORING = { base: 100, perStreak: 10 } as const;
+
+/** Points for `n` right answers in a row from a standing start. */
+export function streakRunScore(n: number): number {
+  return STREAK_SCORING.base * n + (STREAK_SCORING.perStreak * n * (n - 1)) / 2;
+}
+
+/** Fewest right answers in a row that reach `target` points. */
+export function hitsInARowFor(target: number): number {
+  let n = 0;
+  while (streakRunScore(n) < target) n += 1;
+  return n;
+}
+
+/**
+ * How long the answer stays on screen before the next question, in milliseconds, by result.
+ * The clock keeps running through the pause, so a miss costs more time than a hit. Copied from
+ * the components (SpeedRound FEEDBACK_MS / 2 and FEEDBACK_MS; PhotoSprint 700 and 1400).
+ */
+export const FEEDBACK_PAUSE_MS = {
+  'speed-round': { hit: 425, miss: 850 },
+  'photo-id-sprint': { hit: 700, miss: 1400 },
+} as const;

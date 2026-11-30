@@ -264,7 +264,7 @@ export function PhotoSprint({
         <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-black">
           <img
             src={q.src}
-            alt={picked ? q.caption : 'Mystery photo from a member’s job — name the pest group'}
+            alt={picked ? q.caption : 'Mystery photo from a member’s job: name the pest group'}
             width={q.width}
             height={q.height}
             className="max-h-full max-w-full object-contain"

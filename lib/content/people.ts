@@ -11,6 +11,9 @@
  * signed a participation agreement and their credential has been checked.
  */
 
+import type { GuideSection } from '@/lib/content/community-guide';
+import { MARCUS_PROFILE } from '@/lib/content/about-team';
+
 export type PersonRole = 'founder' | 'advisor' | 'editorial' | 'moderator' | 'instructor';
 
 export interface SitePerson {
@@ -35,6 +38,11 @@ export interface SitePerson {
   metaDescription: string;
   /** Which hubs their name appears on, for cross-linking. */
   covers?: string[];
+  /**
+   * Optional long-form profile, written for this person alone (lib/content/about-team.ts).
+   * The team page renders it only when present; it is never shared between people.
+   */
+  profile?: GuideSection[];
 }
 
 /**
@@ -52,6 +60,7 @@ export const PEOPLE: SitePerson[] = [
     metaDescription:
       'Marcus Scruggs founded Licensed to Kill: 10+ years in pest management, specializing in food safety, audits and sanitation. Hear him on the podcast and Discord.',
     covers: ['community'],
+    profile: MARCUS_PROFILE,
   },
 ];
 

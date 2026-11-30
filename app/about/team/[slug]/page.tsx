@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { LabelBlock } from '@/components/label/LabelBlock';
 import { DiscordButton } from '@/components/community/Discord';
 import { VideoEmbed } from '@/components/ace/VideoEmbed';
+import { CommunityGuide } from '@/components/community/CommunityGuide';
 import { EPISODES, LTK_SHOW, formatLength } from '@/lib/content/podcast';
 import { site } from '@/lib/site.config';
 
@@ -90,6 +91,9 @@ export default async function PersonPage({ params }: { params: Promise<{ slug: s
             {p.affiliation ? ` · ${p.affiliation}` : ''}
           </p>
           <p className="lede">{p.bio}</p>
+
+          {/* Per-person profile (lib/content/about-team.ts), only for people who have one. */}
+          {p.profile?.length ? <CommunityGuide sections={p.profile} idPrefix={`person-${p.slug}`} /> : null}
 
           {appearances.length ? (
             <section aria-labelledby="appearances" className="mt-12">

@@ -148,7 +148,8 @@ export default function AcePrepPage() {
         </h2>
         <p className="mb-6 max-w-[62ch] text-ink2">
           Each module has the must-know facts, what the exam likes to ask, field takeaways and a
-          quiz. Exam weights are approximate, from our study guide &mdash; check{' '}
+          quiz. The percentage on each card is our study guide&rsquo;s estimate, because ESA publishes exam weights only
+          by its four domains. Check{' '}
           <a href={OFFICIAL.url} target="_blank" rel="noopener noreferrer" className="link">
             the official ACE program
           </a>{' '}

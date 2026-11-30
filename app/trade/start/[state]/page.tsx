@@ -8,7 +8,7 @@ import { QuickAnswer } from '@/components/ui/QuickAnswer';
 import { DiscordButton } from '@/components/community/Discord';
 import { STATES } from '@/lib/content/states';
 import { START_COMPANY, START_VERIFIED_ON, getStart } from '@/lib/content/start-company';
-import { abs, site } from '@/lib/site.config';
+import { site } from '@/lib/site.config';
 import { formatVerified } from '@/lib/utils';
 import { EDITOR } from '@/lib/content/editorial';
 
@@ -60,18 +60,8 @@ export default async function StartStatePage({ params }: { params: Promise<{ sta
     { name: 'Starting a company', href: '/trade/start/' },
     { name: st.name, href: path },
   ];
-  const graph = buildGraph({
-    path,
-    crumbs,
-    primary: [
-      {
-        '@type': 'HowTo',
-        '@id': `${abs(path)}#howto`,
-        name: `How to start a pest control company in ${st.name}`,
-        step: rec.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
-      },
-    ],
-  });
+  // No HowTo markup: Google retired HowTo rich results and KEYSTONE v3.2 rejects it.
+  const graph = buildGraph({ path, crumbs });
 
   const blocks: { title: string; body: string }[] = [
     { title: 'Business licence', body: rec.businessLicence },

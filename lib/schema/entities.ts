@@ -200,6 +200,9 @@ export interface EventInput {
   endDate?: string;
   online?: boolean;
   locationName?: string;
+  /** City and state/region of an in-person venue, for the Place address. */
+  locationLocality?: string;
+  locationRegion?: string;
   description: string;
   free?: boolean;
 }
@@ -229,7 +232,20 @@ function eventEntity(i: EventInput, slug?: string): SchemaNode[] {
       : 'https://schema.org/OfflineEventAttendanceMode',
     location: i.online
       ? { '@type': 'VirtualLocation', url }
-      : { '@type': 'Place', name: i.locationName ?? '' },
+      : {
+          '@type': 'Place',
+          name: i.locationName ?? '',
+          ...(i.locationLocality
+            ? {
+                address: {
+                  '@type': 'PostalAddress',
+                  addressLocality: i.locationLocality,
+                  ...(i.locationRegion ? { addressRegion: i.locationRegion } : {}),
+                  addressCountry: 'US',
+                },
+              }
+            : {}),
+        },
   };
   if (i.endDate) node.endDate = i.endDate;
   if (i.free) {

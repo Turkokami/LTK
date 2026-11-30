@@ -118,7 +118,7 @@ export default async function AceModulePage({
           <QuickAnswer
             question={`What does ACE module ${m.n} cover?`}
             answer={<>{m.summary}</>}
-            fact={<>Approximate exam weight: {m.examWeight}.</>}
+            fact={<>Our study guide puts this module at about {m.examWeight.replace('~', '')} of the exam. ESA itself publishes weights only by its four domains, with Inspection and Identification at 45%.</>}
             verifiedOn={ACE_UPDATED}
             stampLabel="Updated"
             reviewer={{ name: EDITOR.name, href: EDITOR.path }}

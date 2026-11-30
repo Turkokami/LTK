@@ -69,7 +69,7 @@ const BASE_STATES: StateRecord[] = [
   { name: 'Colorado', code: 'CO', slug: 'colorado', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Connecticut', code: 'CT', slug: 'connecticut', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Delaware', code: 'DE', slug: 'delaware', wave: 3, agency: null, agencyUrl: null, verified: false },
-  { name: 'Florida', code: 'FL', slug: 'florida', wave: 1, agency: 'Florida Department of Agriculture and Consumer Services (FDACS) — Bureau of Licensing and Enforcement', agencyUrl: 'https://www.fdacs.gov/Business-Services/Pest-Control/Licensing-and-Certification', verified: true },
+  { name: 'Florida', code: 'FL', slug: 'florida', wave: 1, agency: 'Florida Department of Agriculture and Consumer Services (FDACS), Bureau of Licensing and Enforcement', agencyUrl: 'https://www.fdacs.gov/Business-Services/Pest-Control/Licensing-and-Certification', verified: true },
   { name: 'Georgia', code: 'GA', slug: 'georgia', wave: 2, agency: null, agencyUrl: null, verified: false },
   { name: 'Hawaii', code: 'HI', slug: 'hawaii', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Idaho', code: 'ID', slug: 'idaho', wave: 3, agency: null, agencyUrl: null, verified: false },
@@ -100,14 +100,14 @@ const BASE_STATES: StateRecord[] = [
   { name: 'Oregon', code: 'OR', slug: 'oregon', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Pennsylvania', code: 'PA', slug: 'pennsylvania', wave: 2, agency: null, agencyUrl: null, verified: false },
   { name: 'Rhode Island', code: 'RI', slug: 'rhode-island', wave: 3, agency: null, agencyUrl: null, verified: false },
-  { name: 'South Carolina', code: 'SC', slug: 'south-carolina', wave: 1, agency: 'Clemson University — Department of Pesticide Regulation (DPR)', agencyUrl: 'https://www.clemson.edu/public/regulatory/pesticide-regulation/', verified: true },
+  { name: 'South Carolina', code: 'SC', slug: 'south-carolina', wave: 1, agency: 'Clemson University, Department of Pesticide Regulation (DPR)', agencyUrl: 'https://www.clemson.edu/public/regulatory/pesticide-regulation/', verified: true },
   { name: 'South Dakota', code: 'SD', slug: 'south-dakota', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Tennessee', code: 'TN', slug: 'tennessee', wave: 2, agency: null, agencyUrl: null, verified: false },
-  { name: 'Texas', code: 'TX', slug: 'texas', wave: 1, agency: 'Texas Department of Agriculture — Structural Pest Control Service (SPCS)', agencyUrl: 'https://texasagriculture.gov/Regulatory-Programs/Pesticides/Structural-Pest-Control-Service', verified: true },
+  { name: 'Texas', code: 'TX', slug: 'texas', wave: 1, agency: 'Texas Department of Agriculture, Structural Pest Control Service (SPCS)', agencyUrl: 'https://texasagriculture.gov/Regulatory-Programs/Pesticides/Structural-Pest-Control-Service', verified: true },
   { name: 'Utah', code: 'UT', slug: 'utah', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Vermont', code: 'VT', slug: 'vermont', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Virginia', code: 'VA', slug: 'virginia', wave: 2, agency: null, agencyUrl: null, verified: false },
-  { name: 'Washington', code: 'WA', slug: 'washington', wave: 1, agency: "Washington State Department of Agriculture (WSDA) — Pesticide Management Division", agencyUrl: 'https://agr.wa.gov/services/licenses-permits-and-certificates/pesticide-license-and-recertification', verified: true },
+  { name: 'Washington', code: 'WA', slug: 'washington', wave: 1, agency: "Washington State Department of Agriculture (WSDA), Pesticide Management Division", agencyUrl: 'https://agr.wa.gov/services/licenses-permits-and-certificates/pesticide-license-and-recertification', verified: true },
   { name: 'West Virginia', code: 'WV', slug: 'west-virginia', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Wisconsin', code: 'WI', slug: 'wisconsin', wave: 3, agency: null, agencyUrl: null, verified: false },
   { name: 'Wyoming', code: 'WY', slug: 'wyoming', wave: 3, agency: null, agencyUrl: null, verified: false },
@@ -197,7 +197,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     examStructure:
       'Three licence levels, each with its own SPCB exam: Applicator (entry), Field ' +
       'Representative, and Operator (the level that lets a business be registered). Field ' +
-      'Representative carries pre-licensing training and experience requirements — Branch 3 ' +
+      'Representative carries pre-licensing training and experience requirements; Branch 3 ' +
       'requires a minimum of 100 hours of training and experience, at least 80 of them actual ' +
       'field work, and must include Integrated Pest Management and the effect of structural pest ' +
       'control on water quality.',
@@ -205,15 +205,15 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     renewalCycleMonths: 36, // Triennial, all licensees, fixed to 30 June.
     ceuHoursPerCycle: null, // Depends on licence level and branch count — see below.
     ceuHoursByCategory: [
-      { category: 'Operator or Field Representative — one branch', hours: 16 },
-      { category: 'Operator or Field Representative — two branches', hours: 20 },
-      { category: 'Operator or Field Representative — three branches', hours: 24 },
-      { category: 'Applicator — any branch', hours: 12 },
+      { category: 'Operator or Field Representative, one branch', hours: 16 },
+      { category: 'Operator or Field Representative, two branches', hours: 20 },
+      { category: 'Operator or Field Representative, three branches', hours: 24 },
+      { category: 'Applicator, any branch', hours: 12 },
     ],
     recertByTier: [
       {
         tier: 'Operator and Field Representative',
-        requirement: '16, 20 or 24 hours per three-year period — one, two or three branches held',
+        requirement: '16, 20 or 24 hours per three-year period, for one, two or three branches held',
         note:
           'The total is not free-form. Every cycle must contain at least 8 hours of Board-approved ' +
           'Structural Pest Control Act, Rules and Regulations, or related agency regulations; at ' +
@@ -232,7 +232,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     acceptedFormats: [
       'SPCB-approved classroom courses',
       'SPCB-approved online and video courses',
-      'Courses must be Board-approved in advance — an unapproved course earns nothing, however good it was',
+      'Courses must be Board-approved in advance: an unapproved course earns nothing, however good it was',
     ],
     approvedProviders: [
       {
@@ -246,7 +246,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     ],
     renewalDeadline:
       'All CE hours must be completed by 30 JUNE, and renewal plus payment submitted by the same ' +
-      'date. Keep the certificates — they are uploaded with the online renewal. Miss it and the ' +
+      'date. Keep the certificates, because they are uploaded with the online renewal. Miss it and the ' +
       'licence goes DELINQUENT for up to 90 days with an added fee, and here is the part that ' +
       'catches people: the licence is NOT VALID during delinquency, so you cannot legally work ' +
       'while you sort it out. Any licence not renewed by 30 SEPTEMBER is cancelled outright.',
@@ -305,19 +305,19 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
       'for examination in ALL categories; horticulture, botany or agronomy qualifies you only for ' +
       'Lawn and Ornamental. Separately, FDACS runs four Limited Certification categories ' +
       '(Commercial Landscape Maintenance, Governmental or Private applicator, Commercial Urban ' +
-      'Fertilizer, and Limited Wildlife) at $150 exam fee per category — none of which permits ' +
+      'Fertilizer, and Limited Wildlife) at $150 exam fee per category, none of which permits ' +
       'operating a commercial pest control business.',
     applicationFeeUsd: 150, // Rule 5E-14.132(1) F.A.C. — original issuance and annual renewal both $150.
     renewalCycleMonths: 12, // s.5E-14.132(3): a certificate expires one year after date of issuance.
     ceuHoursPerCycle: null, // Additive by category — a single pooled figure misstates it. See below.
     ceuHoursByCategory: [
-      { category: 'Core (legislation, safety, labeling, IPM) — once per certificate', hours: 2 },
+      { category: 'Core (legislation, safety, labeling, IPM), once per certificate', hours: 2 },
       { category: 'Each category held, per category', hours: 2 },
     ],
     recertByTier: [
       {
         tier: 'Certified Pest Control Operator (Chapter 482)',
-        requirement: '2 hours core CEU plus 2 hours in EACH category held, every year — or pass the exam',
+        requirement: '2 hours core CEU plus 2 hours in EACH category held, every year, or pass the exam',
         note:
           'Additive, so the number depends on your certificate: one category is 4 hours, all four ' +
           'categories is 10 hours. Renewal is annual, not biennial, and the certificate expires one ' +
@@ -328,11 +328,11 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
         requirement: '2 hours of continuing training by the card renewal date',
         note:
           'Pesticide safety, integrated pest management, and applicable federal and state law. This ' +
-          'covers technicians working under a certified operator — a much lighter obligation than ' +
+          'covers technicians working under a certified operator, a much lighter obligation than ' +
           'the operator carries, and frequently forgotten because the card feels like paperwork.',
       },
       {
-        tier: 'Pesticide applicator licence (Chapter 487) — different scheme entirely',
+        tier: 'Pesticide applicator licence (Chapter 487), a different scheme entirely',
         requirement: '4 core CEUs plus a category CEU count set by the FDACS table, over a FOUR-year licence',
         note:
           'Restricted-use, private agriculture and aerial applicators. Core CEUs cannot substitute ' +
@@ -344,7 +344,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     acceptedFormats: [
       'FDACS-approved classroom programs, meetings and seminars',
       'FDACS-approved online and correspondence courses',
-      'Passing the FDACS examination instead of CEUs — permitted per category, and you may renew ' +
+      'Passing the FDACS examination instead of CEUs, which is permitted per category, and you may renew ' +
       'some categories by CEU and others by exam in the same cycle',
     ],
     approvedProviders: [
@@ -359,12 +359,12 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     ],
     renewalDeadline:
       'The certificate expires one year after its own issue date, so Florida operators do not share ' +
-      'a statewide deadline the way South Carolina does — yours is personal to your certificate. ' +
+      'a statewide deadline the way South Carolina does; yours is personal to your certificate. ' +
       'FDACS sends a renewal notice at least 60 days out. THE HARD EDGE: under s.482.111(4) F.S., ' +
       'if you fail to renew AND supply proof of the CEUs within 60 days after expiry, you can be ' +
       'recertified only by REEXAMINATION. There is no longer grace period to fall back on.',
     reciprocity: [
-      'Florida does not operate broad pest control reciprocity — the Chapter 482 experience and ' +
+      'Florida does not operate broad pest control reciprocity: the Chapter 482 experience and ' +
       'examination requirements apply regardless of what you hold elsewhere, and at least one year ' +
       'of the qualifying experience must be Florida experience. Confirm with FDACS before ' +
       'relocating a career: (850) 617-7870.',
@@ -428,11 +428,11 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     // sit inside these totals: 7A needs 12 of its 20 specific to 7A; 3, 5, 7B and 8 each need 3
     // of their 10. Categories 1, 2, 4, 6, 9, 10 and 11 carry no category-specific requirement.
     ceuHoursByCategory: [
-      { category: '7A — structural, institutional, health-related', hours: 20 },
-      { category: '7B — structural fumigation', hours: 10 },
-      { category: '3 — ornamental and turf', hours: 10 },
-      { category: '5 — aquatic', hours: 10 },
-      { category: '8 — public health', hours: 10 },
+      { category: '7A: structural, institutional, health-related', hours: 20 },
+      { category: '7B: structural fumigation', hours: 10 },
+      { category: '3: ornamental and turf', hours: 10 },
+      { category: '5: aquatic', hours: 10 },
+      { category: '8: public health', hours: 10 },
       { category: 'All other categories (1, 2, 4, 6, 9, 10, 11)', hours: 10 },
     ],
     recertByTier: [
@@ -440,7 +440,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
         tier: 'Commercial Applicator',
         requirement: '10 to 24 CCUs per five-year block, depending on which categories you hold',
         note:
-          'Holding 7A alone is 20 CCUs, of which at least 12 must be 7A-specific — by far the ' +
+          'Holding 7A alone is 20 CCUs, of which at least 12 must be 7A-specific, by far the ' +
           'heaviest requirement in the state, and it is the category most pest control work sits in. ' +
           'Stacking categories raises it: 7A plus any three of (3, 5, 7B, 8) is 21, and 7A plus all ' +
           'four is 24, which is the statutory ceiling. No combination can ever require more than 24.',
@@ -467,22 +467,22 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
         url: 'http://regfocus.clemson.edu/dpr/recert.htm',
       },
       {
-        name: 'Check your own CCU status — Commercial',
+        name: 'Check your own CCU status: Commercial',
         url: 'http://regfocus.clemson.edu/dpr/commercial.htm',
       },
       {
-        name: 'Clemson Urban Entomology — ATT, MTT, WIR and Termite Control Basics training',
+        name: 'Clemson Urban Entomology: ATT, MTT, WIR and Termite Control Basics training',
         url: 'https://blogs.clemson.edu/regulatory/',
       },
     ],
     renewalDeadline:
       'Current commercial and non-commercial block: 1 Jan 2024 – 31 Dec 2028. Private block: ' +
       '1 Jan 2025 – 31 Dec 2029. Licences themselves expire 31 December EVERY year and must be ' +
-      'renewed annually — a 25% late fee applies from 1 January and renewal stays open until ' +
+      'renewed annually; a 25% late fee applies from 1 January and renewal stays open until ' +
       '31 March. TWO TRAPS: (1) you may earn no more than HALF your required category-specific ' +
       'CCUs and no more than half your core-competency CCUs during the final year of a block, so ' +
       'the requirement cannot be crammed at the end; (2) if you reach the end of the block without ' +
-      'the credits, or without renewing, the licence is REVOKED — not lapsed. Revoked means ' +
+      'the credits, or without renewing, the licence is REVOKED, not lapsed. Revoked means ' +
       'retaking the full exams and reapplying from scratch.',
     reciprocity: [
       'SC issues commercial licences by reciprocity from states it holds an agreement with, as an ' +
@@ -558,7 +558,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
         requirement: '40 WSDA-approved credits every five years, or retest',
         note:
           'No more than 15 credits may be earned in any one calendar year, so the requirement cannot ' +
-          'be left to the final year of the cycle — 40 credits needs a minimum of three calendar ' +
+          'be left to the final year of the cycle: 40 credits needs a minimum of three calendar ' +
           'years. This is the single most common way a WA licence is lost.',
       },
       {
@@ -571,7 +571,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
         requirement: 'Reduced credit requirement, and all credits must relate to weed control',
         note:
           'These two types also renew every five years rather than annually. Confirm the current ' +
-          'figure with WSDA — it is the one tier where the published third-party numbers disagree.',
+          'figure with WSDA, because it is the one tier where the published third-party numbers disagree.',
       },
     ],
     acceptedFormats: [
@@ -592,7 +592,7 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     ],
     renewalDeadline:
       'Credits must be completed by 11:59 p.m. Pacific on 31 December to count toward that calendar ' +
-      'year. Credits CANNOT be carried over into the next five-year cycle — anything surplus is lost ' +
+      'year. Credits CANNOT be carried over into the next five-year cycle; anything surplus is lost ' +
       'at the cycle boundary. WSDA will not review missing credits for courses that took place before ' +
       'the previous calendar year, and all credits must be reported by the course sponsor, not by you.',
     reciprocity: [
@@ -668,8 +668,8 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     ],
     acceptedFormats: [
       'SPCS-approved classroom courses',
-      'Self-study or internet — certified applicators may use these only every other year',
-      'On-the-job or hands-on — technicians only, capped at 2 of the 8 required hours',
+      'Self-study or internet: certified applicators may use these only every other year',
+      'On-the-job or hands-on: technicians only, capped at 2 of the 8 required hours',
     ],
     approvedProviders: [
       {
@@ -680,9 +680,9 @@ const BASE_REGULATORY: Record<string, StateRegulatory> = {
     renewalDeadline:
       'CEUs are counted on the calendar year (1 Jan – 31 Dec) and apply to the FOLLOWING year\'s ' +
       'renewal. Licences expire annually, tied to the expiration of the business licence they sit under ' +
-      '— not to the individual\'s own anniversary.',
+      'and not to the individual\'s own anniversary.',
     reciprocity: [
-      'TDA maintains reciprocal agreements for pesticide applicator licensing — confirm current ' +
+      'TDA maintains reciprocal agreements for pesticide applicator licensing; confirm current ' +
       'agreements with TDA directly before relying on one.',
     ],
   },

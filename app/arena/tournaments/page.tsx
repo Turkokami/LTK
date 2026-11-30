@@ -36,7 +36,8 @@ export default function TournamentsPage() {
     { name: 'Arena', href: '/arena/' },
     { name: 'Tournaments', href: PATH },
   ];
-  const dated = EVENTS.filter((e) => e.startDate);
+  // LTK's own dated events only; PestWorld is NPMA's, so it gets no Event node here.
+  const dated = EVENTS.filter((e) => e.startDate && !e.externalHost);
   const graph = buildGraph({
     path: PATH,
     pageType: 'CollectionPage',
@@ -44,7 +45,17 @@ export default function TournamentsPage() {
     primary: dated.length
       ? eventEntities({
           path: PATH,
-          events: dated.map((e) => ({ slug: e.id, name: e.name, description: e.summary, startDate: e.startDate!, online: true })),
+          events: dated.map((e) => ({
+            slug: e.id,
+            name: e.name,
+            description: e.summary,
+            startDate: e.startDate!,
+            endDate: e.endDate,
+            online: !e.venue,
+            locationName: e.venue?.name,
+            locationLocality: e.venue?.locality,
+            locationRegion: e.venue?.region,
+          })),
         })
       : undefined,
   });
@@ -63,12 +74,13 @@ export default function TournamentsPage() {
         <div className="mb-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <p className="prose-bulletin">
             LTK started as a video game group, and competition is still the glue. Tournaments run in the{' '}
-            {site.discord.name} on a different game each time, streamed on YouTube, backed by sponsors from the trade
-            &mdash; and the fantasy football league runs all season.
+            {site.discord.name} on a different game each time, streamed on YouTube, backed by sponsors from the trade,
+            and the fantasy football league runs all season.
           </p>
           <LabelBlock title="The championship" signal="warning" meta="Monthly to quarterly">
             The championship carries the crew&rsquo;s name: the <strong>{site.championship.name}</strong>. It runs on a
-            different game each time &mdash; bragging rights, and being the one everybody tags in the pest ID channel.
+            different game each time, and it&rsquo;s played for bragging rights and for being the one everybody tags in
+            the pest ID channel.
           </LabelBlock>
         </div>
 

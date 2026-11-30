@@ -11,6 +11,8 @@ import { PUBLISHED_STATES, getState, getRegulatory, isIndexedState } from '@/lib
 import { formatVerified } from '@/lib/utils';
 import { EDITOR } from '@/lib/content/editorial';
 import { TrackXp } from '@/components/agent/Track';
+import { AcademyLicensingGuide } from '@/components/ace/AcademyLicensingGuide';
+import { getLicensingGuide } from '@/lib/content/academy-licensing-guides';
 import { XP } from '@/lib/agent/config';
 
 /** Geo layer 1. Same shape as the CEU template — keep them structurally parallel. */
@@ -57,6 +59,8 @@ export default async function StateLicensingPage({
   if (process.env.NODE_ENV === 'production' && !st.verified) notFound();
 
   const reg = getRegulatory(st.code);
+  // Per-state "what you do, in order" notes. Only states with an entry get one (no shared copy).
+  const guide = getLicensingGuide(st.slug);
   const path = `/academy/licensing/${st.slug}/`;
   const verifiedOn = reg?.verifiedOn ?? new Date().toISOString().slice(0, 10);
 
@@ -65,19 +69,6 @@ export default async function StateLicensingPage({
     { name: 'Academy', href: '/academy/' },
     { name: 'Licensing', href: '/academy/licensing/' },
     { name: st.name, href: path },
-  ];
-
-  const faq = [
-    {
-      question: `Who issues pest control licences in ${st.name}?`,
-      answer: st.agency ?? 'Verification of the issuing agency is in progress.',
-    },
-    {
-      question: `What licence categories does ${st.name} offer?`,
-      answer: reg?.licenseCategories?.length
-        ? reg.licenseCategories.map((c) => `${c.code} — ${c.name}`).join('; ')
-        : 'Category codes and names are being verified with the agency.',
-    },
   ];
 
   const graph = buildGraph({
@@ -90,7 +81,8 @@ export default async function StateLicensingPage({
       dateModified: verifiedOn,
       author: EDITOR,
       about: 'Pesticide applicator licensing',
-      faq,
+      // No FAQPage: this template shows no visible FAQ block, and the node is conditional on one
+      // (lib/schema/entities.ts). The agency and categories are already on the page as data.
     }),
   });
 
@@ -119,6 +111,7 @@ export default async function StateLicensingPage({
                 work. Details below are published only once verified against the agency.
               </>
             }
+            fact={guide?.fact}
             verifiedOn={verifiedOn}
             reviewer={{ name: EDITOR.name, href: EDITOR.path }}
           />
@@ -176,6 +169,8 @@ export default async function StateLicensingPage({
               application and on the licence.
             </p>
           )}
+
+          {guide ? <AcademyLicensingGuide guide={guide} stateName={st.name} /> : null}
         </article>
 
         <aside className="mono space-y-6 pt-10 text-ink3">

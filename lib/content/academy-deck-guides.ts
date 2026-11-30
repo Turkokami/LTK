@@ -1,13 +1,16 @@
 /**
  * academy-deck-guides.ts: per-deck study notes for /academy/ace/decks/:deck/.
  *
- * A guide is attached to ONE deck entry in lib/content/ace/index.ts (SlideDeck.guide) and the
- * deck template renders it only when present. Never write a guide that would read the same on
+ * Guides are keyed by deck slug in DECK_GUIDES (below, plus academy-deck-guides-a.ts and -b.ts),
+ * and the deck template renders one only when its deck has it. Never write a guide that would read the same on
  * every deck: each one is specific to its deck's subject and sourced to a primary authority.
  *
  * The deck PDFs themselves are image-only, so a guide describes the subject and the paired
  * study module (lib/content/ace/study-guide.ts), not what is printed on individual slides.
  */
+
+import { DECK_GUIDES_A } from './academy-deck-guides-a';
+import { DECK_GUIDES_B } from './academy-deck-guides-b';
 
 export interface DeckGuideItem {
   term: string;
@@ -146,4 +149,6 @@ export const WDI_INSPECTOR_GUIDE: DeckGuide = {
 /** Guides keyed by deck slug (deckSlug(file)). Kept out of SLIDE_DECKS so the header's client bundle never carries them. */
 export const DECK_GUIDES: Record<string, DeckGuide> = {
   'wdi-inspector-blueprint': WDI_INSPECTOR_GUIDE,
+  ...DECK_GUIDES_A,
+  ...DECK_GUIDES_B,
 };
