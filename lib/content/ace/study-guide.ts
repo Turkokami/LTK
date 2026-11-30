@@ -157,7 +157,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
       "Acute toxicity = rapidly produced from single exposure. Chronic toxicity = slow-action or long-term exposure effects.",
       "LD50 = Lethal Dose 50 — amount (mg/kg body weight) needed to kill 50% of test population. Lower LD50 = more toxic.",
       "LC50 = Lethal Concentration 50 (used for inhalation/aquatic exposure).",
-      "Signal words and EPA toxicity classes: DANGER-POISON (Class I, most toxic), WARNING (Class II), CAUTION (Class III & IV, least toxic).",
+      "Signal words and EPA toxicity categories: DANGER for Category I (most toxic), with POISON and the skull and crossbones added when the Category I rating comes from oral, dermal or inhalation toxicity; WARNING for Category II; CAUTION for Category III. Category IV needs no signal word, though CAUTION may be used.",
       "Hazard = Toxicity × Exposure. Reducing either one reduces risk.",
       "Chronic effects: carcinogenicity, mutagenicity, teratogenicity (birth defects), oncogenicity, reproductive effects, delayed neurotoxicity.",
       "PPE selection is based on label requirements. Route of exposure matters — dermal absorption is often the highest risk for pesticide applicators.",
@@ -168,7 +168,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
       "Organophosphates and carbamates inhibit cholinesterase (OPs irreversibly, carbamates reversibly). Symptoms: SLUD (salivation, lacrimation, urination, defecation).",
     ],
     testTriggers: [
-      "If asked which signal word goes with the most toxic class: DANGER-POISON (not just DANGER alone).",
+      "If asked which signal word goes with the most toxic category: DANGER, plus POISON and the skull and crossbones when the hazard is oral, dermal or inhalation toxicity.",
       "If asked how to reduce hazard: reduce toxicity (select less toxic product) OR reduce exposure (PPE, lower-risk formulation).",
       "If an OP/carbamate poisoning question comes up, the mechanism is cholinesterase inhibition.",
       "Label questions: the label is always the legal authority — if the label says it, follow it even if common practice differs.",
@@ -260,7 +260,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
     testTriggers: [
       "Late-instar fly larvae have a wandering behavior — the life stage most likely seen by clients in a carrion infestation.",
       "If asked about gnats in an office with plants: fungus gnats, not fruit flies.",
-      "Cluster flies are identified by golden hairs on thorax and are outdoor parasites of earthworms — they do NOT breed indoors.",
+      "Cluster flies are identified by golden hairs on thorax and are outdoor parasites of earthworms; they do NOT breed indoors.",
       "House fly vs. stable fly: if it looks like a house fly but bites, it's a stable fly.",
     ],
     fieldTakeaways: [
@@ -278,7 +278,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
     mustKnow: [
       "Bed bugs: ~3/16 inch (apple seed size), mahogany, wingless. Painless bite. Hide in cracks/crevices during day — not just in beds. Survive 2–4 months without feeding. Heavy infestations may have distinctive sweetish odor.",
       "Fleas (Siphonaptera): laterally flattened, wingless. Complete metamorphosis. Only the adult lives on the host. Larva must feed on dried blood (flea feces) to develop. Disease vectors: plague (rat flea), tapeworm (Dipylidium), FAD.",
-      "Ticks (Ixodidae — hard ticks): 3-host life cycle (American dog tick, lone star tick, black-legged deer tick). Brown dog tick prefers dogs and structures. Vectors: Lyme disease (black-legged tick/Ixodes scapularis), Rocky Mountain spotted fever (American dog tick), tularemia (lone star tick).",
+      "Ticks (Ixodidae, the hard ticks): 3-host life cycle (American dog tick, lone star tick, black-legged deer tick). Brown dog tick prefers dogs and structures. Vectors: Lyme disease (black-legged tick/Ixodes scapularis), Rocky Mountain spotted fever (American dog tick, Rocky Mountain wood tick and brown dog tick, per CDC), tularemia (lone star tick).",
       "Brown recluse spider: fiddle-shaped mark on cephalothorax, 3 pairs of eyes in semicircle. Nocturnal hunter. Necrotic venom. Most common in central and southern US.",
       "Black widow spider: neurotoxic venom, hourglass marking on abdomen, irregular cobweb. Five US species (Latrodectus). Found in outbuildings, storage, older structures.",
       "Hobo spider: funnel-web builder. Common in Pacific Northwest (WA, OR, ID, UT). NOT considered a medically significant spider for necrotic bites.",
@@ -307,21 +307,21 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
     summary:
       "Occasional invaders enter structures incidentally, usually seasonally, and typically do not reproduce or establish permanent populations indoors. Control focuses on exclusion and perimeter barriers rather than indoor treatments.",
     mustKnow: [
-      "Occasional invaders are pests that enter structures but do not breed or establish indoors. Control = exclusion first.",
+      "Occasional invaders are pests that enter structures from outside, mostly for shelter, and most do not breed or establish indoors. Silverfish and firebrats are the exception: they breed indoors. Control = exclusion first.",
       "Boxelder bugs: feed on boxelder, maple seeds outdoors. Enter in fall to overwinter. Black with red/orange markings. Control = exclusion, perimeter residual.",
       "Multicolored Asian lady beetles (MALB): congregate on south/west-facing walls in fall after first cold spell. Can bite, stain, and release defensive odor. Control = exclusion before aggregation, interior vacuuming.",
       "Brown marmorated stink bug (BMSB): invade structures in fall to overwinter. Release defensive odor when crushed. Exclusion is primary control.",
       "Millipedes and centipedes: enter from outdoor/damp areas. Millipedes = 2 pairs legs per segment, cylindrical, slow, plant debris feeders. Centipedes = 1 pair legs per segment, flat, fast, predatory. Control = moisture reduction, exterior perimeter treatment.",
       "Sowbugs and pillbugs (isopods): require very high moisture, feed on decaying plant material. Pillbugs roll into a ball (Armadillidium). Control = moisture reduction, debris removal.",
       "Ground beetles, field crickets, earwigs: enter from outdoors in late season. Exterior perimeter treatment + exclusion.",
-      "Seed-feeding Hemipterans (e.g., Western conifer seed bug, boxelder bug): attracted to lighted buildings at night — lights can draw them in.",
+      "Seed-feeding Hemipterans (e.g., Western conifer seed bug, boxelder bug): come in during fall looking for overwintering shelter, and lighted buildings can draw them in.",
       "Cluster flies: enter structures in fall to overwinter in attics and wall voids. Exclusion and wall-void treatment are most effective.",
     ],
     testTriggers: [
       "Asian lady beetles become pests when weather turns cold in fall — attracted by the warmth of buildings.",
-      "Seed-feeding hemipterans enter homes attracted to LIGHTS at night — not blood, water, or shelter.",
+      "Seed-feeding hemipterans enter homes in fall looking for overwintering SHELTER, not blood or water.",
       "Millipedes require moisture and decaying organic matter — control starts with landscape/drainage, not insecticides.",
-      "Occasional invaders do not breed indoors — treating indoors treats a symptom, not the cause.",
+      "Most occasional invaders do not breed indoors, so treating indoors treats a symptom, not the cause.",
     ],
     fieldTakeaways: [
       "Exclusion work (caulking, door sweeps, window screens) prevents occasional invaders more effectively than any residual spray.",
@@ -338,12 +338,12 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
     mustKnow: [
       "Primary pests infest whole, undamaged grain internally. Examples: Angoumois grain moth (Sitotroga cerealella), weevils (Sitophilus granarius/oryzae), lesser grain borer.",
       "Secondary pests infest damaged, processed, or milled grain. Examples: flour beetles (red/confused), Indian meal moth, saw-toothed grain beetle, cigarette beetle, drugstore beetle.",
-      "Indian meal moth (Plodia interpunctella): most common stored product moth. Pheromone traps available. Silk webbing associated with infested food. Nocturnal, attracted to lights. Primary secondary pest.",
+      "Indian meal moth (Plodia interpunctella): most common stored product moth. Pheromone traps available. Silk webbing associated with infested food. Nocturnal, attracted to lights.",
       "Angoumois grain moth: primary pest, feeds internally in whole grain. No silk associated externally.",
       "Flour beetles (Tribolium confusum = confused; T. castaneum = red): reddish-brown, secondary pests. Red flour beetle has clubbed antennae (3 segments); confused flour beetle antennae gradually enlarge.",
       "Cigarette beetle (Lasioderma serricorne) and drugstore beetle (Stegobium paniceum): both infest a wide variety of dry goods (dried herbs, tobacco, pet food, books). Nearly identical — drugstore beetle has striated elytra.",
-      "Dermestid beetles (Dermestes/Trogoderma): warehouse beetle larvae are hairy with 2 hooks at end of body, ~½ inch.",
-      "Physical control: heat (120°F/60 min kills all stages) or cold (-4°F for 7–14 days). Heat is most reliable for structures; cold for individual packages.",
+      "Dermestid beetles (Dermestes/Trogoderma): warehouse beetle larvae are hairy and reach about ¼ inch. The 2 curved hooks (urogomphi) at the tail mark Dermestes larvae.",
+      "Physical control: heat (130°F for 30 minutes) or cold (0°F for 4 days), per Purdue and University of Minnesota Extension. Heat is most reliable for structures; cold for individual packages.",
       "Key control elements: inspection + ID, sanitation, rotation of goods (FIFO), exclusion, physical controls, then chemical if needed.",
       "Hidden sources of infestation: pet food, organic fertilizers, potpourri, old rodent baits, dried flowers, food in coat pockets, bird/rodent/bee nests.",
     ],
@@ -351,7 +351,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
       "Indian meal moth = secondary pest with silk; Angoumois grain moth = primary pest, no silk externally.",
       "Beetles with clubbed antennae: warehouse beetle, confused flour beetle, drugstore beetle — all share this character.",
       "All beetles have complete metamorphosis — egg, larva, pupa, adult.",
-      "Temperature treatment works for stored product pests: 120°F/60 minutes or -4°F/7–14 days.",
+      "Temperature treatment works for stored product pests: 130°F for 30 minutes or 0°F for 4 days.",
     ],
     fieldTakeaways: [
       "Always find and dispose of the infested source before applying insecticides — otherwise the infestation continues from the source.",

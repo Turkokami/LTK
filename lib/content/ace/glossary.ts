@@ -27,7 +27,7 @@ export const aceGlossaryTerms: TrainingGlossaryTerm[] = [
     id: "chitin",
     term: "Chitin",
     definition:
-      "The protein material that makes up the insect's exoskeleton. Covered with wax layers for waterproofing.",
+      "A tough, nitrogen-containing polysaccharide that, bound with proteins, makes up the insect's exoskeleton. Covered with wax layers for waterproofing.",
     fieldUse:
       "Desiccant insecticides (diatomaceous earth, silica aerogel) work by disrupting the waxy chitin layer — knowing this helps you explain why they work in dry environments only.",
   },
@@ -141,7 +141,7 @@ export const aceGlossaryTerms: TrainingGlossaryTerm[] = [
     id: "signal-word",
     term: "Signal Word",
     definition:
-      "Required label word indicating relative acute hazard: DANGER-POISON (Class I, most toxic), WARNING (Class II), CAUTION (Class III & IV, least toxic).",
+      "Required label word indicating relative acute hazard: DANGER for Category I (most toxic), with POISON and the skull and crossbones when the hazard is oral, dermal or inhalation toxicity; WARNING for Category II; CAUTION for Category III. Category IV needs no signal word; CAUTION is optional.",
     fieldUse:
       "First thing to check on any new product label. Guides PPE selection and customer communication about treatment safety.",
   },
@@ -467,14 +467,14 @@ export const storedProductFlashcards: TrainingGlossaryTerm[] = [
   {
     id: "sp-heat-treatment",
     term: "Heat Treatment for Stored Products",
-    definition: "120°F for 60 minutes kills all insect life stages in stored products.",
-    fieldUse: "Heat is a chemical-free option for treating food products. Must maintain 120°F throughout the product mass — not just the air temperature. Works well for grain bins and empty facilities.",
+    definition: "130°F for 30 minutes kills all insect life stages in stored products, per Purdue and University of Minnesota Extension.",
+    fieldUse: "Heat is a chemical-free option for treating food products. Must hold 130°F throughout the product mass, not just the air temperature. Works well for grain bins and empty facilities.",
   },
   {
     id: "sp-cold-treatment",
     term: "Cold Treatment for Stored Products",
-    definition: "-4°F for 7–14 days kills the hardiest pest life stages in stored products.",
-    fieldUse: "Small infested items (bird seed, decorative gourds, spice containers) can be bagged and frozen. 7 days minimum; 14 days for certainty. Rapid temperature drop is most effective.",
+    definition: "0°F for 4 days kills pantry pest life stages in stored products, per Purdue and University of Minnesota Extension.",
+    fieldUse: "Small infested items (bird seed, decorative gourds, spice containers) can be bagged and frozen at 0°F for at least 4 days.",
   },
   {
     id: "sp-pheromone-traps",
