@@ -4,7 +4,14 @@
  * Member rule (owner questionnaire): no member names unless self-identified. Marcus is the
  * only member named; league results show places and points, not other members' names.
  * Play for fun; prize details stay in the Discord (REGISTRY R-18).
+ *
+ * `about`, `related` and `sources` are per-event write-ups. The tournament template renders
+ * them only when present, so a write-up is never shared across events: each one is written
+ * for its own event from the repo's own records (timeline.ts, sponsors.ts, the poster) and from
+ * primary sources listed in `sources` and linked on the page.
  */
+
+import { site } from '@/lib/site.config';
 
 export interface EventImage {
   src: string;
@@ -17,6 +24,17 @@ export interface EventUpdate {
   title: string;
   body: string[];
   image?: EventImage;
+}
+
+/** One block of an event's write-up: an H2 and its paragraphs. */
+export interface EventSection {
+  heading: string;
+  body: string[];
+}
+
+export interface EventLink {
+  label: string;
+  href: string;
 }
 
 export interface LtkEvent {
@@ -41,6 +59,12 @@ export interface LtkEvent {
   watch?: string;
   /** Meta description override (140–160 chars) when the generated one doesn't fit. */
   seoDescription?: string;
+  /** Event-specific write-up. Rendered only when present; never copy one event's text to another. */
+  about?: EventSection[];
+  /** Pages on this site that relate to this event. Internal routes only. */
+  related?: EventLink[];
+  /** Outside primary sources behind facts in `about` (game publisher pages and the like). */
+  sources?: EventLink[];
 }
 
 export const EVENTS: LtkEvent[] = [
@@ -165,6 +189,36 @@ export const EVENTS: LtkEvent[] = [
     summary: 'A weekend Battlefield 6 competition hosted by LTK with four winners, backed by Steri-Fab, Swarm, Pest Patrol and Polaris Pest Group.',
     sponsors: ['steri-fab', 'swarm', 'pest-patrol', 'polaris'],
     image: { src: '/events/battlefield-6-2025.webp', width: 1000, height: 1018, alt: 'Battlefield 6 Competition poster, hosted by LTK: four soldiers in a burning city street.' },
+    about: [
+      {
+        heading: 'A weekend on a new release',
+        body: [
+          'Battlefield 6 was barely two months old when this competition ran. Electronic Arts launched it on October 10, 2025, on PlayStation 5, Xbox Series X|S and PC through Steam, the EA app and the Epic Games Store, and the first day of the competition fell exactly nine weeks later. EA’s launch post names Conquest, Breakthrough and Rush among the returning multiplayer modes, plus a new one called Escalation.',
+          `It also capped a busy autumn for the crew. In October, members from across the country had met face to face at the ${site.shortName} house during PestWorld 2025, and this was the last dated tournament of the year in the ${site.shortName} record.`,
+        ],
+      },
+      {
+        heading: 'Four sponsors behind one event',
+        body: [
+          `It was the first event in the ${site.shortName} tournament record backed by Steri-Fab, Swarm, Pest Patrol and Polaris Pest Group together. Three of them had backed earlier events. Polaris came on as a sponsor on December 2, 2025, ten days before the competition started, and a month before that the Discord had opened its #our-sponsors channel to introduce Pest Patrol PDX and Swarm Pest Control Marketing to members.`,
+          'Steri-Fab makes an insecticide and disinfectant in one spray. Swarm is a Tucson, Arizona agency that does digital marketing only for pest control companies. Pest Patrol PDX is a locally owned pest control company working homes and businesses around Portland and Salem, Oregon. Polaris Pest Group brings established pest control companies across the Southwest under one roof.',
+          'The same four came back for the poker night on January 24, 2026, and the Apex Legends weekend that February.',
+        ],
+      },
+      {
+        heading: 'Who won',
+        body: [
+          'The four winners aren’t named on this page. A member’s name appears on this site only when that member has put it forward themselves, so if you want the story of how the weekend went, ask in the Discord.',
+        ],
+      },
+    ],
+    related: [
+      { label: `${site.shortName} Poker Tournament, January 2026`, href: '/arena/tournaments/poker-2026/' },
+      { label: `${site.shortName} Apex Legends tournament, February 2026`, href: '/arena/tournaments/apex-legends-2026/' },
+      { label: `Every ${site.shortName} event and sponsor milestone, in order`, href: '/community/events/' },
+      { label: 'What sponsors can and can’t buy', href: '/about/sponsorship-policy/' },
+    ],
+    sources: [{ label: 'EA: Battlefield 6 launches today (October 10, 2025)', href: 'https://www.ea.com/news/battlefield-6-launches-today' }],
   },
   {
     id: 'osrs-ironman-2025',
@@ -248,6 +302,44 @@ export const EVENTS: LtkEvent[] = [
     summary: 'SiteOne Landscape Supply presents the Licensed to Kill Fall Guys Tournament. Win big… or die trying.',
     sponsors: ['siteone'],
     image: { src: '/events/fall-guys-siteone.webp', width: 1000, height: 1500, alt: 'SiteOne Landscape Supply presents the Licensed to Kill Fall Guys Tournament, March 28th at 6 PM CST: spy-themed Fall Guys characters in an explosion.' },
+    about: [
+      {
+        heading: 'The first tournament with a sponsor on the poster',
+        body: [
+          `On March 28, 2025, at 6 PM Central, ${site.shortName} ran its first sponsored tournament. SiteOne Landscape Supply presented it, and the poster ran the Licensed to Kill name over a spy theme with the line “Win big… or die trying.”`,
+          'The Discord server behind it was a little over three months old. It opened on December 14, 2024, as a place where techs on different routes could game together and get to know each other. The YouTube channel posted its first video on February 20, 2025, and the podcast’s industry interview series started on March 11, seventeen days before this tournament.',
+          'This page has no finishing order. The site only names members who have put their own name forward.',
+        ],
+      },
+      {
+        heading: 'The game',
+        body: [
+          'Fall Guys is developed by Mediatonic and published by Epic Games, whose store page calls it a free, cross-platform massively multiplayer party royale game. Players stumble through rounds of obstacles until the last one standing takes the crown. Free to download, with cross-play between platforms, it is about as easy as games get for pulling a mixed PC and console crowd into one lobby.',
+        ],
+      },
+      {
+        heading: 'Who presented it',
+        body: [
+          'SiteOne Landscape Supply is a landscape and pest control supply distributor. Presenting the tournament put its name at the top of the poster. Title rights to a league or tournament are one of the things a sponsor can buy in the Arena under the published sponsorship policy. A review or a comparison in the Lab is not.',
+        ],
+      },
+      {
+        heading: 'What came next',
+        body: [
+          'About two months later Nisus backed two events back to back: the Helldivers 2 Kill Race on May 24 and 25, 2025, and a Warhammer 40,000 Kill Team day at Dragon’s Lair Comics & Fantasy in Houston on June 1, the first tournament the crew held face to face.',
+        ],
+      },
+    ],
+    related: [
+      { label: `${site.shortName} Helldivers 2 Kill Race, May 2025`, href: '/arena/tournaments/kill-race-2025/' },
+      { label: `${site.shortName} Warhammer Kill Team & painting contest, June 2025`, href: '/arena/tournaments/warhammer-kill-team-2025/' },
+      { label: 'SiteOne Landscape Supply on this site', href: '/partners/siteone/' },
+      { label: `Every ${site.shortName} event and sponsor milestone, in order`, href: '/community/events/' },
+    ],
+    sources: [
+      { label: 'Epic Games Store: Fall Guys', href: 'https://store.epicgames.com/p/fall-guys' },
+      { label: 'Epic Games: Fall Guys goes free for all', href: 'https://www.epicgames.com/site/en-US/news/fall-guys-goes-free-for-all-on-playstation-xbox-nintendo-switch-and-the-epic-games-store' },
+    ],
   },
 ];
 

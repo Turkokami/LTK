@@ -255,7 +255,7 @@ export const aceStudyGuideSections: AceStudyGuideSection[] = [
       "Fungus gnats: breed in moist potting soil/organic matter. Most common small fly complaint in offices with potted plants.",
       "Drain flies/moth flies: breed in organic film inside drains. Adults look like tiny moths.",
       "Cluster fly (Pollenia rudis): outdoor fly, parasite of earthworms. Overwinters in attics/walls. Slightly larger than house fly, golden thorax hairs.",
-      "Mosquitoes: aquatic breeders (Aedes, Culex, Anopheles). Disease vectors: West Nile virus (Culex), Lyme-adjacent (Aedes), encephalitis, dog heartworm. Control = breeding site elimination, ULV fogging, resting site residual.",
+      "Mosquitoes: aquatic breeders (Aedes, Culex, Anopheles). Disease vectors: West Nile virus (Culex), dengue, Zika and chikungunya (Aedes), encephalitis, dog heartworm. Control = breeding site elimination, ULV fogging, resting site residual.",
     ],
     testTriggers: [
       "Late-instar fly larvae have a wandering behavior — the life stage most likely seen by clients in a carrion infestation.",

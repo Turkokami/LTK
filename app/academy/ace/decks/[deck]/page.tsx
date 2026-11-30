@@ -6,6 +6,10 @@ import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { DiscordButton } from '@/components/community/Discord';
 import { DeckViewer } from '@/components/ace/DeckViewer';
+import { AcademyDeckGuide } from '@/components/ace/AcademyDeckGuide';
+import { QuickAnswer } from '@/components/ui/QuickAnswer';
+import { EDITOR } from '@/lib/content/editorial';
+import { DECK_GUIDES } from '@/lib/content/academy-deck-guides';
 import { ACE_PATH, SLIDE_DECKS, deckPath, deckSlug, getDeck, mediaUrl, modulesForDeck } from '@/lib/content/ace';
 import { abs, ID, site } from '@/lib/site.config';
 
@@ -24,9 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ deck: str
   const { deck } = await params;
   const d = getDeck(deck);
   if (!d) return {};
+  const guide = DECK_GUIDES[deck];
   return pageMeta({
     title: fitTitle([`${d.title}: ACE exam slides`, d.title]),
-    description: pickDescription(`${d.title}: all ${d.pages} slides from the free LTK ACE exam prep, viewable right on the page.`, [
+    description: guide?.metaDescription ?? pickDescription(`${d.title}: all ${d.pages} slides from the free LTK ACE exam prep, viewable right on the page.`, [
       'Flip through on your phone between stops, or go full screen at home.',
       'Flip through on your phone, or go full screen at home.',
       'Free for pest management pros.',
@@ -38,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ deck: str
 export default async function DeckPage({ params }: { params: Promise<{ deck: string }> }) {
   const { deck } = await params;
   const d = getDeck(deck);
+  const guide = DECK_GUIDES[deck];
   if (!d) notFound();
   const path = deckPath(d.file);
   const mods = modulesForDeck(d.file);
@@ -77,6 +83,20 @@ export default async function DeckPage({ params }: { params: Promise<{ deck: str
           ACE prep &middot; {d.category} &middot; {d.pages} slides
         </p>
         <h1 className="display mb-4 max-w-[22ch]">{d.title}</h1>
+
+        {/* Per-deck study notes: only decks whose entry carries a guide get them. */}
+        {guide ? (
+          <div className="mb-8 mt-6 max-w-[52rem]">
+            <QuickAnswer
+              question={guide.question}
+              answer={guide.answer}
+              fact={guide.fact}
+              verifiedOn={guide.updatedOn}
+              stampLabel="Updated"
+              reviewer={{ name: EDITOR.name, href: EDITOR.path }}
+            />
+          </div>
+        ) : null}
         <p className="mb-6 max-w-[62ch] text-ink2">
           Use the arrows, your keyboard, or swipe on a phone. Full screen works best on a laptop or
           tablet. We&rsquo;ll remember where you left off on this device.
@@ -110,6 +130,8 @@ export default async function DeckPage({ params }: { params: Promise<{ deck: str
             <DiscordButton>Join the study crew</DiscordButton>
           </div>
         </div>
+
+        {guide ? <AcademyDeckGuide guide={guide} /> : null}
 
         <h2 className="h2 mb-4 mt-12">More slide decks</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

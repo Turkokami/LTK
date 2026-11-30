@@ -6,6 +6,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { DiscordButton } from '@/components/community/Discord';
 import { CommunityGallery } from '@/components/community/CommunityGallery';
+import { QuickAnswer } from '@/components/ui/QuickAnswer';
+import { AcademyPestIdGuide } from '@/components/ace/AcademyPestIdGuide';
+import { EDITOR } from '@/lib/content/editorial';
 import { PEST_GROUPS, PEST_ID_PATH, getPestGroup } from '@/lib/content/pest-library';
 import { photosFor } from '@/lib/content/community-photos';
 import { ID_NOTES, PHOTO_ID_TIP } from '@/lib/content/community';
@@ -80,6 +83,19 @@ export default async function PestGroupPage({ params }: { params: Promise<{ grou
       <div className="shell pb-8">
         <p className="eyebrow mb-3">Pest ID library</p>
         <h1 className="display mb-4 max-w-[20ch]">{g.name}</h1>
+
+        {/* Sourced field ID notes: only groups whose entry carries a guide get them. */}
+        {g.guide ? (
+          <div className="mb-8 mt-6 max-w-[52rem]">
+            <QuickAnswer
+              question={g.guide.question}
+              answer={g.guide.answer}
+              fact={g.guide.fact}
+              verifiedOn={g.guide.verifiedOn}
+              reviewer={{ name: EDITOR.name, href: EDITOR.path }}
+            />
+          </div>
+        ) : null}
         <p className="lede mb-8">{g.blurb}</p>
 
         {notes.length ? (
@@ -118,6 +134,8 @@ export default async function PestGroupPage({ params }: { params: Promise<{ grou
           </div>
           <CommunityGallery photos={photos} />
         </section>
+
+        {g.guide ? <AcademyPestIdGuide guide={g.guide} /> : null}
 
         <div className="grid gap-3 sm:grid-cols-2">
           {field ? (

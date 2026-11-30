@@ -6,6 +6,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { DiscordButton } from '@/components/community/Discord';
 import { SPONSORS } from '@/lib/content/sponsors';
+import { getSponsorStory } from '@/lib/content/partner-pages';
+import { CommunityGuide } from '@/components/community/CommunityGuide';
 import { EVENTS } from '@/lib/content/events-feed';
 import { cx } from '@/lib/utils';
 import { abs } from '@/lib/site.config';
@@ -25,9 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const { brand } = await params;
   const s = SPONSORS.find((x) => x.id === brand);
   if (!s) return {};
+  // A sponsor with its own story (lib/content/partner-pages.ts) may carry a description written
+  // for it; the rest use the generated one.
+  const story = getSponsorStory(s.id);
   return pageMeta({
     title: fitTitle([`${s.name}: LTK sponsor`, s.name]),
-    description: pickDescription(`${s.name} sponsors LTK, the community for the whole pest control trade.`, [
+    description: story?.metaDescription ?? pickDescription(`${s.name} sponsors LTK, the community for the whole pest control trade.`, [
       ` ${s.what}`,
       ' See the tournaments and leagues they’ve backed, with the posters.',
       ' See the tournaments and leagues they’ve backed.',
@@ -55,6 +60,7 @@ export default async function SponsorPage({ params }: { params: Promise<{ brand:
     primary: [{ '@type': 'Brand', '@id': `${abs(path)}#sponsor`, name: s.name, ...(s.url ? { url: s.url } : {}), description: s.what }],
   });
   const backed = EVENTS.filter((e) => e.sponsors.includes(s.id));
+  const story = getSponsorStory(s.id);
 
   return (
     <>
@@ -79,6 +85,15 @@ export default async function SponsorPage({ params }: { params: Promise<{ brand:
             ) : null}
           </div>
         </div>
+
+        {/* Per-sponsor story, only where one has been written for this sponsor. Never a shared
+            block: sponsors without a story render exactly as before. */}
+        {story ? (
+          <div className="mb-14">
+            <p className="eyebrow">{story.label}</p>
+            <CommunityGuide sections={story.sections} idPrefix={`sponsor-${s.id}`} sponsored className="-mt-6" />
+          </div>
+        ) : null}
 
         <h2 className="h2 mb-2">What they&rsquo;ve backed</h2>
         <p className="mb-5 max-w-[60ch] text-ink2">

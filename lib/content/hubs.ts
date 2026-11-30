@@ -92,10 +92,10 @@ export const HUBS: Hub[] = [
   {
     id: 'lab',
     eyebrow: 'Lab',
-    title: 'Equipment, software and field trials',
+    title: 'Equipment, software and crew picks',
     path: '/lab/',
     blurb:
-      'Independent reviews and head-to-head comparisons of the gear and software you actually buy, plus member-run field trials with published data.',
+      'Plain explainers on pest control technology, guides to the field service software operators run, and crew picks of the gear members use. Reviews and field trials are not live yet.',
     job: 'Commercial intent. The hub that makes manufacturers take your call.',
     primaryEntity: 'Product / Review / ItemList',
     spokes: [
@@ -113,7 +113,7 @@ export const HUBS: Hub[] = [
     title: 'Competition and leaderboards',
     path: '/arena/',
     blurb:
-      'Skills competitions built as real competency tests: pest ID speed rounds, label literacy, inspection sims. National and state rankings.',
+      'Skills games built as competency tests: pest ID speed rounds, inspection hunts and lookalike showdowns, with public leaderboards, weekly missions, monthly seasons and community tournaments.',
     job: 'Retention, and the most cleanly sponsorable inventory on the site.',
     primaryEntity: 'Event / ItemList',
     spokes: [
@@ -136,7 +136,7 @@ export const HUBS: Hub[] = [
     title: 'Jobs, pay and ownership',
     path: '/trade/',
     blurb:
-      'What the work pays by role and region, who is hiring in your state, and what it takes to start or sell a pest control company.',
+      'What the work pays by role, who is hiring in your state, and what it takes to start or sell a pest control company.',
     job: 'Career mobility for members; recruiting inventory for operators.',
     primaryEntity: 'JobPosting / Dataset',
     spokes: [

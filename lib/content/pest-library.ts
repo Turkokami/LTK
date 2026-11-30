@@ -4,6 +4,8 @@
  * field guide and ACE study module that cover it.
  */
 
+import { FLIES_MOSQUITOES_TICKS_GUIDE, type PestIdGuide } from './academy-pest-id-guides';
+
 export interface PestGroup {
   slug: string;
   name: string;
@@ -14,6 +16,11 @@ export interface PestGroup {
   notes: string[];
   field?: string;
   aceModule?: string;
+  /**
+   * Optional sourced field ID notes for THIS group only (lib/content/academy-pest-id-guides.ts).
+   * The group template renders them only when present.
+   */
+  guide?: PestIdGuide;
 }
 
 export const PEST_ID_PATH = '/academy/pest-id/';
@@ -28,7 +35,7 @@ export const PEST_GROUPS: PestGroup[] = [
   { slug: 'stored-product-pests', name: 'Stored product and fabric pests', blurb: 'Grain beetles, dermestids and the pantry lineup.', sections: ['stored-product-pests', 'fabric-pests'], notes: ['stored-product-pests'], field: 'commercial-food-safety', aceModule: 'stored-product-pests' },
   { slug: 'occasional-invaders', name: 'Occasional invaders', blurb: 'The things that wander in — and what they say about the house.', sections: ['occasional-invaders'], notes: ['occasional-invaders'], field: 'general-pest', aceModule: 'occasional-invaders' },
   { slug: 'bed-bugs', name: 'Bed bugs', blurb: 'Adults, nymphs, eggs and treatment in the field.', sections: ['bed-bugs'], notes: ['bed-bugs'], field: 'bed-bugs', aceModule: 'biting-stinging' },
-  { slug: 'flies-mosquitoes-ticks', name: 'Flies, mosquitoes and ticks', blurb: 'Filth flies, gnats, mosquitoes and ticks.', sections: ['flies-gnats', 'mosquito-vector', 'ticks'], notes: [], field: 'mosquito-vector', aceModule: 'flies' },
+  { slug: 'flies-mosquitoes-ticks', name: 'Flies, mosquitoes and ticks', blurb: 'Filth flies, gnats, mosquitoes and ticks.', sections: ['flies-gnats', 'mosquito-vector', 'ticks'], notes: [], field: 'mosquito-vector', aceModule: 'flies', guide: FLIES_MOSQUITOES_TICKS_GUIDE },
   { slug: 'wildlife-birds', name: 'Wildlife, bats and birds', blurb: 'Raccoons, squirrels, bats, pigeons and the damage they do.', sections: ['wildlife', 'bats-birds'], notes: [], field: 'wildlife-control' },
 ];
 

@@ -32,18 +32,20 @@ export async function generateMetadata({
     .map((id) => getSponsor(id)?.name)
     .filter(Boolean)
     .join(", ");
+  // Only promise results in the title when the page actually shows updates.
+  const hasResults = (e.updates?.length ?? 0) > 0;
   return pageMeta({
-    title: fitTitle([
-      `${e.name}: results, poster and sponsors`,
-      `${e.name}: results and sponsors`,
-      e.name,
-    ]),
+    title: fitTitle(
+      hasResults
+        ? [`${e.name}: results, poster and sponsors`, `${e.name}: results and sponsors`, e.name]
+        : [`${e.name}: poster and sponsors`, `${e.name}: sponsors`, e.name],
+    ),
     description:
       e.seoDescription ??
       pickDescription(`${e.name} (${e.when.split(" · ")[0]}): ${e.summary}`, [
         ` Sponsored by ${sponsors}.`,
-        " Posters, sponsors and results.",
-        " Sponsors and results.",
+        hasResults ? " Posters, sponsors and results." : " Poster and sponsors.",
+        hasResults ? " Sponsors and results." : " Sponsors.",
         " An LTK Discord event.",
       ]),
     path: `/arena/tournaments/${e.id}/`,
@@ -180,6 +182,60 @@ export default async function TournamentPage({
 
         {e.id === "pestworld-2026" ? (
           <PestWorldMerch className="mt-12" />
+        ) : null}
+
+        {/* Per-event write-up. Only events with their own `about` text get this block; there is
+            deliberately no shared fallback copy, so no two tournament pages carry the same prose. */}
+        {e.about?.length ? (
+          <div className="mt-12 max-w-[68ch]">
+            {e.about.map((s) => (
+              <section key={s.heading} className="mb-8">
+                <h2 className="h2 mb-3">{s.heading}</h2>
+                {s.body.map((b) => (
+                  <p key={b} className="mb-3 text-ink2">
+                    {b}
+                  </p>
+                ))}
+              </section>
+            ))}
+            {e.sources?.length ? (
+              <p className="text-sm text-ink3">
+                Game details from{" "}
+                {e.sources.map((src, i) => (
+                  <span key={src.href}>
+                    {i ? (i === e.sources!.length - 1 ? " and " : ", ") : null}
+                    <a
+                      href={src.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      {src.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </span>
+                ))}
+                .
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {e.related?.length ? (
+          <nav aria-labelledby="related" className="mt-10">
+            <h2 id="related" className="h3 mb-3">
+              Related
+            </h2>
+            <ul className="space-y-1 text-sm">
+              {e.related.map((r) => (
+                <li key={r.href}>
+                  <a href={r.href} className="link">
+                    {r.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ) : null}
 
         <div className="card mt-12 flex flex-wrap items-center justify-between gap-4 p-5">

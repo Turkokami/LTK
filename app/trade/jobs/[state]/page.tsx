@@ -55,6 +55,10 @@ export async function generateMetadata({
       ['Posted by operators who are hiring.', 'Every posting shows its pay range.'],
     ),
     path: `/trade/jobs/${st.slug}/`,
+    // An empty board is the same page 50 times with the state name swapped: thin, near-duplicate
+    // and a soft-404 risk. It stays live for visitors and links, and comes back into Google the
+    // day a real posting lands.
+    noindex: n === 0,
   });
 }
 
