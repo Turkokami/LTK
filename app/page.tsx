@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/seo/metadata';
 import { buildGraph } from '@/lib/schema/graph';
 import { JsonLd } from '@/components/JsonLd';
 import { HUBS } from '@/lib/content/hubs';
-import { STATES } from '@/lib/content/states';
+import { INDEXED_STATES } from '@/lib/content/states';
 import { site } from '@/lib/site.config';
 import { ASSETS } from '@/lib/brand';
 import { RUNNING, statusLabel } from '@/lib/content/events-feed';
@@ -253,8 +253,11 @@ export default async function HomePage() {
             don&rsquo;t have to dig through a PDF from 2014.
           </p>
 
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {[...STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => (
+          {/* Only states that are open to Google get a home-page link. The other 45 are live for
+              visitors but noindexed (INDEXED_STATES), so linking them here spent the home page's
+              crawl weight on pages Google is told to skip. The CEU index links all 50. */}
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            {[...INDEXED_STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => (
               <li key={s.code}>
                 <a
                   href={`/academy/ceu/${s.slug}/`}
@@ -265,10 +268,17 @@ export default async function HomePage() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/academy/ceu/" className="card flex items-baseline justify-between px-4 py-3">
+                <span className="text-sm font-medium">All 50 states</span>
+                <span className="mono text-ink3">CEU</span>
+              </a>
+            </li>
           </ul>
 
           <p className="mt-4 text-sm text-ink3">
-            All 50 states, each checked against its own agency and dated. Questions about yours? Ask in the{' '}
+            All 50 states are on the <a href="/academy/ceu/" className="link">CEU index</a>, each
+            checked against its own agency and dated. Questions about yours? Ask in the{' '}
             <a href={site.discord.invite} target="_blank" rel="noopener noreferrer" className="link">
               Discord
             </a>{' '}

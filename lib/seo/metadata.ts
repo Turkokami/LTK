@@ -40,7 +40,9 @@ export function pageMeta({
     title,
     description,
     alternates: { canonical: url },
-    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
+    // noindex pages keep follow: true so links on them still pass to indexable pages
+    // (Wave 2/3 state pages link back into Wave 1, the hubs and the Discord).
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       title,
       description,

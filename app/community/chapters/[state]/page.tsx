@@ -38,6 +38,9 @@ export async function generateMetadata({
       `The ${st.name} chapter — local meetups, state association links, regional regulatory ` +
       `updates and the members working in your area. Free to join, always.`,
     path: `/community/chapters/${st.slug}/`,
+    // Thin until a chapter forms (about 150 words) and not in the sitemap. Kept live for
+    // visitors and internal links, held out of Google so it doesn't drag the site's quality.
+    noindex: true,
   });
 }
 
